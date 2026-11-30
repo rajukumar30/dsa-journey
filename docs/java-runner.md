@@ -1,0 +1,5 @@
+# Java runner contract
+The Next.js API calls JAVA_RUNNER_URL with a server-only bearer token JAVA_RUNNER_TOKEN. POST JSON: language, source, timeoutMs. Return output/stdout, stderr, compile_output, status. Never run submitted code in the web service process. Require isolated ephemeral workers, no outbound network, no host mounts or credentials, bounded CPU/memory/processes/output, hard wall-clock termination and cleanup. Add rate limits and a private access mechanism before exposing the endpoint. Test output is educational, not tamper-proof grading.
+
+## Debugger (not implemented)
+Use JDI in an isolated worker, compile with debug symbols, launch a separate debuggee with private JDWP transport. Expose authenticated session creation, breakpoint configuration, continue, step over, step into, stop and bounded snapshots of frames, primitive locals and arrays. Enforce session expiry and worker cleanup. Do not expose JDWP publicly. Frontend renders snapshots and highlights the current source line. Hosting must support isolation before deployment.
