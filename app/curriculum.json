@@ -1,0 +1,632 @@
+[
+  {
+    "day": 1,
+    "topic": "Arrays",
+    "subtopic": "Fundamentals",
+    "algorithms": [
+      "Indexing",
+      "traversal",
+      "sum",
+      "min/max",
+      "complexity"
+    ],
+    "practice": "1920,1480"
+  },
+  {
+    "day": 2,
+    "topic": "Arrays",
+    "subtopic": "Manipulation",
+    "algorithms": [
+      "Linear search",
+      "shifting",
+      "reverse",
+      "rotate"
+    ],
+    "practice": "344,189"
+  },
+  {
+    "day": 3,
+    "topic": "Arrays",
+    "subtopic": "Running calculations",
+    "algorithms": [
+      "Running sum",
+      "min/max tracking",
+      "stock profit"
+    ],
+    "practice": "121,485"
+  },
+  {
+    "day": 4,
+    "topic": "Arrays",
+    "subtopic": "Subarrays",
+    "algorithms": [
+      "Contiguous ranges",
+      "enumeration",
+      "brute-force maximum sum"
+    ],
+    "practice": "53"
+  },
+  {
+    "day": 5,
+    "topic": "Arrays",
+    "subtopic": "Optimization",
+    "algorithms": [
+      "Kadane",
+      "comparison with brute force",
+      "revision"
+    ],
+    "practice": "53"
+  },
+  {
+    "day": 6,
+    "topic": "Hashing",
+    "subtopic": "Hash tables",
+    "algorithms": [
+      "HashMap",
+      "HashSet",
+      "hashing",
+      "collisions"
+    ],
+    "practice": "217"
+  },
+  {
+    "day": 7,
+    "topic": "Hashing",
+    "subtopic": "Frequency counting",
+    "algorithms": [
+      "Frequency maps",
+      "anagrams"
+    ],
+    "practice": "242,383"
+  },
+  {
+    "day": 8,
+    "topic": "Hashing",
+    "subtopic": "Lookup complements",
+    "algorithms": [
+      "Two Sum",
+      "duplicate detection"
+    ],
+    "practice": "1,219"
+  },
+  {
+    "day": 9,
+    "topic": "Hashing",
+    "subtopic": "Grouping and counting",
+    "algorithms": [
+      "Group anagrams",
+      "majority frequency"
+    ],
+    "practice": "49,169"
+  },
+  {
+    "day": 10,
+    "topic": "Two pointers",
+    "subtopic": "Opposite ends",
+    "algorithms": [
+      "Palindrome",
+      "reverse",
+      "sorted pair sum"
+    ],
+    "practice": "125,167"
+  },
+  {
+    "day": 11,
+    "topic": "Two pointers",
+    "subtopic": "Same direction",
+    "algorithms": [
+      "Read/write pointers",
+      "remove duplicates",
+      "move zeroes"
+    ],
+    "practice": "26,283"
+  },
+  {
+    "day": 12,
+    "topic": "Two pointers",
+    "subtopic": "Multiple pointers",
+    "algorithms": [
+      "Merge sorted arrays",
+      "three sum"
+    ],
+    "practice": "88,15"
+  },
+  {
+    "day": 13,
+    "topic": "Two pointers",
+    "subtopic": "Partitioning",
+    "algorithms": [
+      "Dutch national flag",
+      "pointer invariants"
+    ],
+    "practice": "75,11"
+  },
+  {
+    "day": 14,
+    "topic": "Sliding window",
+    "subtopic": "Fixed window",
+    "algorithms": [
+      "Rolling sum",
+      "maximum average"
+    ],
+    "practice": "643"
+  },
+  {
+    "day": 15,
+    "topic": "Sliding window",
+    "subtopic": "Variable window",
+    "algorithms": [
+      "Expand/shrink",
+      "minimum length"
+    ],
+    "practice": "209"
+  },
+  {
+    "day": 16,
+    "topic": "Sliding window",
+    "subtopic": "Frequency window",
+    "algorithms": [
+      "Longest unique substring"
+    ],
+    "practice": "3"
+  },
+  {
+    "day": 17,
+    "topic": "Sliding window",
+    "subtopic": "Window constraints",
+    "algorithms": [
+      "Character replacement",
+      "permutation matching"
+    ],
+    "practice": "424,567"
+  },
+  {
+    "day": 18,
+    "topic": "Prefix sums",
+    "subtopic": "Prefix arrays",
+    "algorithms": [
+      "Range sum queries",
+      "prefix differences"
+    ],
+    "practice": "303"
+  },
+  {
+    "day": 19,
+    "topic": "Prefix sums",
+    "subtopic": "Prefix hash map",
+    "algorithms": [
+      "Subarray sum equals k"
+    ],
+    "practice": "560"
+  },
+  {
+    "day": 20,
+    "topic": "Prefix sums",
+    "subtopic": "Prefix/suffix",
+    "algorithms": [
+      "Product except self",
+      "pivot index"
+    ],
+    "practice": "238,724"
+  },
+  {
+    "day": 21,
+    "topic": "Sorting and binary search",
+    "subtopic": "Elementary sorting",
+    "algorithms": [
+      "Bubble",
+      "selection",
+      "insertion",
+      "stability"
+    ],
+    "practice": "912"
+  },
+  {
+    "day": 22,
+    "topic": "Sorting and binary search",
+    "subtopic": "Efficient sorting",
+    "algorithms": [
+      "Merge sort",
+      "quicksort",
+      "partition"
+    ],
+    "practice": "912"
+  },
+  {
+    "day": 23,
+    "topic": "Sorting and binary search",
+    "subtopic": "Binary search",
+    "algorithms": [
+      "Exact match",
+      "lower/upper bound"
+    ],
+    "practice": "704,35"
+  },
+  {
+    "day": 24,
+    "topic": "Sorting and binary search",
+    "subtopic": "Search variants",
+    "algorithms": [
+      "Rotated arrays",
+      "answer-space search"
+    ],
+    "practice": "33,875"
+  },
+  {
+    "day": 25,
+    "topic": "Linked lists",
+    "subtopic": "Structure",
+    "algorithms": [
+      "Nodes",
+      "traversal",
+      "insertion",
+      "deletion"
+    ],
+    "practice": "707"
+  },
+  {
+    "day": 26,
+    "topic": "Linked lists",
+    "subtopic": "Reversal",
+    "algorithms": [
+      "Iterative and recursive reversal"
+    ],
+    "practice": "206"
+  },
+  {
+    "day": 27,
+    "topic": "Linked lists",
+    "subtopic": "Fast/slow pointers",
+    "algorithms": [
+      "Middle",
+      "cycle detection"
+    ],
+    "practice": "876,141"
+  },
+  {
+    "day": 28,
+    "topic": "Linked lists",
+    "subtopic": "Merging and removal",
+    "algorithms": [
+      "Merge lists",
+      "nth from end"
+    ],
+    "practice": "21,19"
+  },
+  {
+    "day": 29,
+    "topic": "Stacks and queues",
+    "subtopic": "Stack",
+    "algorithms": [
+      "LIFO",
+      "parentheses",
+      "min stack"
+    ],
+    "practice": "20,155"
+  },
+  {
+    "day": 30,
+    "topic": "Stacks and queues",
+    "subtopic": "Queue and deque",
+    "algorithms": [
+      "FIFO",
+      "circular queue",
+      "queue using stacks"
+    ],
+    "practice": "232,622"
+  },
+  {
+    "day": 31,
+    "topic": "Stacks and queues",
+    "subtopic": "Monotonic stack",
+    "algorithms": [
+      "Next greater",
+      "daily temperatures"
+    ],
+    "practice": "496,739"
+  },
+  {
+    "day": 32,
+    "topic": "Stacks and queues",
+    "subtopic": "Monotonic deque",
+    "algorithms": [
+      "Sliding maximum",
+      "stack review"
+    ],
+    "practice": "239"
+  },
+  {
+    "day": 33,
+    "topic": "Recursion and backtracking",
+    "subtopic": "Recursion",
+    "algorithms": [
+      "Base case",
+      "call stack",
+      "factorial",
+      "power"
+    ],
+    "practice": "50"
+  },
+  {
+    "day": 34,
+    "topic": "Recursion and backtracking",
+    "subtopic": "Recursion trees",
+    "algorithms": [
+      "Subsets",
+      "include/exclude"
+    ],
+    "practice": "78"
+  },
+  {
+    "day": 35,
+    "topic": "Recursion and backtracking",
+    "subtopic": "Permutations",
+    "algorithms": [
+      "Choice",
+      "undo",
+      "duplicate handling"
+    ],
+    "practice": "46,47"
+  },
+  {
+    "day": 36,
+    "topic": "Recursion and backtracking",
+    "subtopic": "Combinations",
+    "algorithms": [
+      "Combination sum",
+      "pruning"
+    ],
+    "practice": "39,77"
+  },
+  {
+    "day": 37,
+    "topic": "Recursion and backtracking",
+    "subtopic": "Grid backtracking",
+    "algorithms": [
+      "Word search",
+      "constraints",
+      "revision"
+    ],
+    "practice": "79"
+  },
+  {
+    "day": 38,
+    "topic": "Trees and BST",
+    "subtopic": "Tree basics",
+    "algorithms": [
+      "Nodes",
+      "height",
+      "DFS preorder/inorder/postorder"
+    ],
+    "practice": "104,94"
+  },
+  {
+    "day": 39,
+    "topic": "Trees and BST",
+    "subtopic": "BFS",
+    "algorithms": [
+      "Level order",
+      "queue traversal"
+    ],
+    "practice": "102"
+  },
+  {
+    "day": 40,
+    "topic": "Trees and BST",
+    "subtopic": "Recursive tree problems",
+    "algorithms": [
+      "Diameter",
+      "balanced tree"
+    ],
+    "practice": "543,110"
+  },
+  {
+    "day": 41,
+    "topic": "Trees and BST",
+    "subtopic": "BST",
+    "algorithms": [
+      "Search",
+      "insertion",
+      "validation"
+    ],
+    "practice": "700,701,98"
+  },
+  {
+    "day": 42,
+    "topic": "Trees and BST",
+    "subtopic": "Tree relationships",
+    "algorithms": [
+      "Lowest common ancestor",
+      "paths"
+    ],
+    "practice": "236,112"
+  },
+  {
+    "day": 43,
+    "topic": "Trees and BST",
+    "subtopic": "Tree revision",
+    "algorithms": [
+      "Construct tree",
+      "kth smallest"
+    ],
+    "practice": "105,230"
+  },
+  {
+    "day": 44,
+    "topic": "Heaps",
+    "subtopic": "Priority queues",
+    "algorithms": [
+      "Min/max heap",
+      "Java PriorityQueue"
+    ],
+    "practice": "703"
+  },
+  {
+    "day": 45,
+    "topic": "Heaps",
+    "subtopic": "Top K",
+    "algorithms": [
+      "Heap selection",
+      "frequency"
+    ],
+    "practice": "215,347"
+  },
+  {
+    "day": 46,
+    "topic": "Heaps",
+    "subtopic": "Heap applications",
+    "algorithms": [
+      "Merge k lists",
+      "streaming median"
+    ],
+    "practice": "23,295"
+  },
+  {
+    "day": 47,
+    "topic": "Graphs",
+    "subtopic": "Graph representation",
+    "algorithms": [
+      "Adjacency list",
+      "matrix",
+      "visited set"
+    ],
+    "practice": "1971"
+  },
+  {
+    "day": 48,
+    "topic": "Graphs",
+    "subtopic": "Graph traversal",
+    "algorithms": [
+      "BFS",
+      "DFS",
+      "components"
+    ],
+    "practice": "200,547"
+  },
+  {
+    "day": 49,
+    "topic": "Graphs",
+    "subtopic": "Grid graphs",
+    "algorithms": [
+      "Multi-source BFS",
+      "flood fill"
+    ],
+    "practice": "994,733"
+  },
+  {
+    "day": 50,
+    "topic": "Graphs",
+    "subtopic": "Directed graphs",
+    "algorithms": [
+      "Cycle detection",
+      "topological sort"
+    ],
+    "practice": "207,210"
+  },
+  {
+    "day": 51,
+    "topic": "Graphs",
+    "subtopic": "Shortest paths",
+    "algorithms": [
+      "Dijkstra",
+      "unweighted BFS"
+    ],
+    "practice": "743,1091"
+  },
+  {
+    "day": 52,
+    "topic": "Graphs",
+    "subtopic": "Union find",
+    "algorithms": [
+      "Path compression",
+      "union by rank",
+      "connectivity"
+    ],
+    "practice": "684,721"
+  },
+  {
+    "day": 53,
+    "topic": "Dynamic programming",
+    "subtopic": "DP fundamentals",
+    "algorithms": [
+      "State",
+      "transition",
+      "memoization",
+      "tabulation"
+    ],
+    "practice": "70,509"
+  },
+  {
+    "day": 54,
+    "topic": "Dynamic programming",
+    "subtopic": "1D DP",
+    "algorithms": [
+      "House robber",
+      "min cost stairs"
+    ],
+    "practice": "198,746"
+  },
+  {
+    "day": 55,
+    "topic": "Dynamic programming",
+    "subtopic": "Knapsack patterns",
+    "algorithms": [
+      "0/1 subset sum",
+      "unbounded coin change"
+    ],
+    "practice": "416,322"
+  },
+  {
+    "day": 56,
+    "topic": "Dynamic programming",
+    "subtopic": "2D DP",
+    "algorithms": [
+      "Grid paths",
+      "LCS"
+    ],
+    "practice": "62,1143"
+  },
+  {
+    "day": 57,
+    "topic": "Dynamic programming",
+    "subtopic": "Sequence DP",
+    "algorithms": [
+      "LIS",
+      "edit distance introduction"
+    ],
+    "practice": "300,72"
+  },
+  {
+    "day": 58,
+    "topic": "Greedy and interviews",
+    "subtopic": "Greedy",
+    "algorithms": [
+      "Local choices",
+      "intervals",
+      "jump game"
+    ],
+    "practice": "55,435"
+  },
+  {
+    "day": 59,
+    "topic": "Greedy and interviews",
+    "subtopic": "Mixed revision",
+    "algorithms": [
+      "Pattern recognition",
+      "complexity",
+      "edge cases"
+    ],
+    "practice": "56,128"
+  },
+  {
+    "day": 60,
+    "topic": "Greedy and interviews",
+    "subtopic": "Mock interview",
+    "algorithms": [
+      "Timed unseen problems",
+      "explanation",
+      "mistake review"
+    ],
+    "practice": "Unseen problems"
+  }
+]
