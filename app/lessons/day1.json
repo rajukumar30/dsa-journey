@@ -1,0 +1,112 @@
+{
+  "day": 1,
+  "quiz": [
+    [
+      "What is the first valid array index?",
+      [
+        "0",
+        "1",
+        "-1"
+      ],
+      0,
+      "Java arrays use zero-based indices."
+    ],
+    [
+      "What is the last valid index for length n?",
+      [
+        "n",
+        "n-1",
+        "1"
+      ],
+      1,
+      "Indices run from zero through n-1."
+    ],
+    [
+      "What is the cost of reading arr[2]?",
+      [
+        "O(n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      1,
+      "Indexed access is constant time."
+    ],
+    [
+      "What is the cost of traversing every element?",
+      [
+        "O(1)",
+        "O(n²)",
+        "O(n)"
+      ],
+      2,
+      "Each element is visited once."
+    ],
+    [
+      "How should maximum be initialized for a non-empty array?",
+      [
+        "0",
+        "arr[0]",
+        "-1"
+      ],
+      1,
+      "The first element works even when all values are negative."
+    ],
+    [
+      "Can a Java array grow after creation?",
+      [
+        "Yes",
+        "No",
+        "Only for integers"
+      ],
+      1,
+      "Create a new array to change capacity."
+    ],
+    [
+      "What is the auxiliary space of summing with one accumulator?",
+      [
+        "O(n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      1,
+      "Only a fixed number of variables is needed."
+    ]
+  ],
+  "practice": [
+    {
+      "title": "Sum of elements",
+      "task": "Return the sum of all elements.",
+      "example": "[2,-1,4] → 5"
+    },
+    {
+      "title": "Find minimum",
+      "task": "Return the smallest element of a non-empty array.",
+      "example": "[4,-2,7] → -2"
+    },
+    {
+      "title": "Count even values",
+      "task": "Return how many values are divisible by two, including zero.",
+      "example": "[0,3,4,-2] → 3"
+    },
+    {
+      "title": "Find maximum",
+      "task": "Return the largest element without sorting.",
+      "example": "[-8,-2,-5] → -2"
+    },
+    {
+      "title": "Count occurrences",
+      "task": "Given an array and target, return the number of matching elements.",
+      "example": "[2,1,2,3], target=2 → 2"
+    },
+    {
+      "title": "Check sorted order",
+      "task": "Return true if every element is at least as large as the previous element.",
+      "example": "[1,2,2,4] → true"
+    }
+  ],
+  "links": [
+    "https://leetcode.com/problems/build-array-from-permutation/",
+    "https://leetcode.com/problems/running-sum-of-1d-array/",
+    "https://leetcode.com/problems/max-consecutive-ones/"
+  ]
+}
