@@ -2,7 +2,7 @@
 import {useState} from 'react';
 import PointerArray from './PointerArray';
 const defaults={access:[10,20,30,40,50],creation:[80,90,0],sum:[10,20,30,40,50],minmax:[4,-2,7,-5,3],count:[0,3,4,-2],sorted:[1,4,2],complexity:[1,2,3,4]};
-export default function ArrayConceptVisual({mode}){const [open,O]=useState(false);return <div className="conceptvisual"><button type="button" aria-expanded={open} onClick={()=>O(v=>!v)}>{open?'− Hide visualization':'▶ Show visualization'}</button><div hidden={!open}>{open||null}<ArrayConceptTrace mode={mode}/></div></div>}
+export default function ArrayConceptVisual({mode}){const [open,O]=useState(false);return <div className="conceptvisual"><button className="visualtoggle" type="button" aria-expanded={open} onClick={()=>O(v=>!v)}><span className="visualicon" aria-hidden="true">▷</span><span className="visualtitle"><strong>{open?"Hide visualization":"Show visualization"}</strong><small>Interactive walkthrough · editable inputs</small></span><span className="visualchevron" aria-hidden="true">{open?"⌃":"⌄"}</span></button><div hidden={!open}><ArrayConceptTrace mode={mode}/></div></div>}
 function ArrayConceptTrace({mode}){
 const initial=defaults[mode];const [a,A]=useState(initial);const [raw,R]=useState(initial.join(', '));const [step,S]=useState(0);const [index,J]=useState(0);const [value,V]=useState(35);const [error,E]=useState('');const [length,L]=useState(initial.length);const [target,T]=useState('even');
 function apply(b){A(b);R(b.join(', '));S(0);J(0);E('')}
