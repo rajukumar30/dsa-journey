@@ -126,46 +126,187 @@
     {
       "title": "Sum of elements",
       "task": "Return the sum of all elements.",
-      "example": "[2,-1,4] → 5"
+      "example": "[2,-1,4] → 5",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Use an accumulator.",
+        "Start at zero.",
+        "Visit each value.",
+        "Add the current value.",
+        "Return after the loop."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "One traversal with a sum accumulator. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Find minimum",
       "task": "Return the smallest element of a non-empty array.",
-      "example": "[4,-2,7] → -2"
+      "example": "[4,-2,7] → -2",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Start from an actual element.",
+        "Use index 1 next.",
+        "Compare current value with minimum.",
+        "Replace only when smaller.",
+        "Return the minimum."
+      ],
+      "edges": "Single element; all negative; duplicates.",
+      "optimal": "One traversal tracking minimum. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Count even values",
       "task": "Return how many values are divisible by two, including zero.",
-      "example": "[0,3,4,-2] → 3"
+      "example": "[0,3,4,-2] → 3",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Think about remainder.",
+        "Zero is even.",
+        "Use % 2 == 0.",
+        "Increment only on a match.",
+        "Return count."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "One traversal counting even values. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Find maximum",
       "task": "Return the largest element without sorting.",
-      "example": "[-8,-2,-5] → -2"
+      "example": "[-8,-2,-5] → -2",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Avoid initializing to zero.",
+        "Start at arr[0].",
+        "Visit remaining indices.",
+        "Replace when greater.",
+        "Return maximum."
+      ],
+      "edges": "Single element; all negative; duplicates.",
+      "optimal": "One traversal tracking maximum. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Count occurrences",
       "task": "Given an array and target, return the number of matching elements.",
-      "example": "[2,1,2,3], target=2 → 2"
+      "example": "[2,1,2,3], target=2 → 2",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Compare with target.",
+        "Initialize count to zero.",
+        "Use equality.",
+        "Count every match.",
+        "Return count."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "One traversal counting target matches. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Check sorted order",
       "task": "Return true if every element is at least as large as the previous element.",
-      "example": "[1,2,2,4] → true"
+      "example": "[1,2,2,4] → true",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Compare neighbors.",
+        "Start at index 1.",
+        "Equal values are allowed.",
+        "Return false on a decrease.",
+        "Return true after loop."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "Compare adjacent values and exit early on a decrease. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Sum of positive elements",
       "task": "Return the sum of values greater than zero.",
-      "example": "[-2,3,0,5] → 8"
+      "example": "[-2,3,0,5] → 8",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Ignore zero and negatives.",
+        "Initialize sum.",
+        "Traverse once.",
+        "Add only positive values.",
+        "Return sum."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "One traversal summing positive values. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     },
     {
       "title": "Count negative values",
       "task": "Count elements less than zero.",
-      "example": "[-1,0,-4,2] → 2"
+      "example": "[-1,0,-4,2] → 2",
+      "constraints": "1–100 integers, each between -10000 and 10000.",
+      "hints": [
+        "Use a counter.",
+        "Compare with zero.",
+        "Zero is not negative.",
+        "Increment on negative.",
+        "Return count."
+      ],
+      "edges": "Single element; zeros; mixed signs; duplicates.",
+      "optimal": "One traversal counting negative values. O(n) worst-case time, O(1) auxiliary space.",
+      "brute": "A single scan is already the straightforward optimal approach; no slower nested loop is necessary."
     }
   ],
   "links": [
     "https://leetcode.com/problems/build-array-from-permutation/",
-    "https://leetcode.com/problems/concatenation-of-array/"
+    "https://leetcode.com/problems/running-sum-of-1d-array/"
+  ],
+  "preInterview": [
+    "Why is indexed access constant time?",
+    "Why initialize minimum and maximum with the first element?",
+    "What is the difference between input space and auxiliary space?",
+    "What happens when two variables reference the same array?"
+  ],
+  "postInterview": [
+    "Explain the loop invariant for a running sum.",
+    "How would you prevent integer overflow?",
+    "Why does adjacent comparison start at index 1?"
+  ],
+  "revision": [
+    1,
+    3,
+    7,
+    15
+  ],
+  "challenge": [
+    {
+      "title": "1920 · Build Array from Permutation",
+      "task": "Given a zero-based permutation nums of length n, construct an array ans of the same length such that ans[i] = nums[nums[i]] for every valid index. Return ans.",
+      "example": "[0,2,1,5,3,4] → [0,1,2,4,5,3]",
+      "constraints": "1 ≤ n ≤ 1000; every value is in [0,n-1] and distinct.",
+      "starter": "class Solution { public int[] buildArray(int[] nums) { /* your code */ } }",
+      "edges": "[0] → [0]; identity permutation; reversed permutation.",
+      "hints": [
+        "Identify the outer index.",
+        "Read nums[i] as a second index.",
+        "Allocate an output array of length n.",
+        "Fill output without modifying nums.",
+        "Check each output index against the original input."
+      ],
+      "brute": "Copy the input, then for each index search for the position equal to nums[i] and read its value. O(n²) time, O(n) extra space.",
+      "optimal": "Directly assign ans[i] = nums[nums[i]] in a single loop. O(n) time and O(n) output space, O(1) auxiliary space excluding output."
+    },
+    {
+      "title": "1480 · Running Sum of 1d Array",
+      "task": "Given an integer array nums, return an array whose element at index i equals the sum of nums[0] through nums[i], inclusive.",
+      "example": "[1,2,3,4] → [1,3,6,10]",
+      "constraints": "1 ≤ n ≤ 1000; -10^6 ≤ nums[i] ≤ 10^6.",
+      "starter": "class Solution { public int[] runningSum(int[] nums) { /* your code */ } }",
+      "edges": "[5] → [5]; [-2,2,0] → [-2,0,0].",
+      "hints": [
+        "Compute the first output by hand.",
+        "Each output includes the previous prefix.",
+        "Try an accumulator initialized to zero.",
+        "Visit each index exactly once.",
+        "Store the accumulator at the current output index."
+      ],
+      "brute": "For every i, sum elements 0 through i using an inner loop. O(n²) time, O(n) output.",
+      "optimal": "Maintain a running sum and write it to each output position. O(n) time, O(1) auxiliary space excluding output."
+    }
   ]
 }
