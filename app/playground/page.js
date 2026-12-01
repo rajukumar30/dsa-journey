@@ -1,0 +1,8 @@
+'use client';
+import {useState,useEffect} from 'react';
+import dynamic from 'next/dynamic';
+import {java} from '@codemirror/lang-java';
+const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false});
+const extensions=[java()];
+const starter='public class Main {\n    public static void main(String[] args) {\n        System.out.println("hello");\n    }\n}';
+export default function Playground(){const [code,C]=useState(starter),[stdin,I]=useState(''),[output,O]=useState(''),[busy,B]=useState(false),[ready,R]=useState(false);useEffect(()=>{try{C(localStorage.getItem('java-playground')??starter)}catch{}R(true)},[]);useEffect(()=>{if(ready)try{localStorage.setItem('java-playground',code)}catch{}},[code,ready]);async function execute(format=false){B(true);try{const res=await fetch(format?'/api/format':'/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,mode:'run',stdin})});const d=await res.json();if(format&&res.ok)C(d.code);O(d.error||d.output||(format?'Formatted':'No output'))}catch{O('Request failed')}finally{B(false)}}return <main style={{maxWidth:900,margin:'auto',padding:16}}><a href="/curriculum">← Curriculum</a><h1>Java Playground</h1><p>Run standalone Java programs using Main and main().</p><div className="practiceworkspace"><Editor value={code} height="340px" extensions={extensions} onChange={C} theme="dark"/><label>Standard input<textarea value={stdin} onChange={e=>I(e.target.value)}/></label><div className="practiceactions"><button disabled={busy} onClick={()=>execute()}>Run code</button><button disabled={busy} onClick={()=>execute(true)}>Fix format</button><button onClick={()=>{if(confirm('Reset code?'))C(starter)}}>Reset</button></div><pre aria-live="polite">{output}</pre></div></main>}
