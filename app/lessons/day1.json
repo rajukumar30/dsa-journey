@@ -70,6 +70,56 @@
       ],
       1,
       "Only a fixed number of variables is needed."
+    ],
+    [
+      "What is the default value in a new int array?",
+      [
+        "null",
+        "0",
+        "1"
+      ],
+      1,
+      "Primitive int array elements initialize to zero."
+    ],
+    [
+      "What does int[] b = a copy?",
+      [
+        "All elements",
+        "The reference",
+        "Only the first element"
+      ],
+      1,
+      "Both references point to the same array."
+    ],
+    [
+      "Which condition counts even integers?",
+      [
+        "value % 2 == 0",
+        "value > 0",
+        "value % 2 == 1"
+      ],
+      0,
+      "Even integers have remainder zero, including zero and negative even values."
+    ],
+    [
+      "Where should adjacent comparisons start?",
+      [
+        "Index 0",
+        "Index 1",
+        "Index n"
+      ],
+      1,
+      "Starting at 1 makes i-1 valid."
+    ],
+    [
+      "What is the worst-case cost of two full nested n-iteration loops?",
+      [
+        "O(n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      1,
+      "There are n times n iterations."
     ]
   ],
   "practice": [
@@ -102,11 +152,20 @@
       "title": "Check sorted order",
       "task": "Return true if every element is at least as large as the previous element.",
       "example": "[1,2,2,4] → true"
+    },
+    {
+      "title": "Sum of positive elements",
+      "task": "Return the sum of values greater than zero.",
+      "example": "[-2,3,0,5] → 8"
+    },
+    {
+      "title": "Count negative values",
+      "task": "Count elements less than zero.",
+      "example": "[-1,0,-4,2] → 2"
     }
   ],
   "links": [
     "https://leetcode.com/problems/build-array-from-permutation/",
-    "https://leetcode.com/problems/running-sum-of-1d-array/",
-    "https://leetcode.com/problems/max-consecutive-ones/"
+    "https://leetcode.com/problems/concatenation-of-array/"
   ]
 }
