@@ -2,7 +2,8 @@
 import {useState} from 'react';
 import PointerArray from './PointerArray';
 const defaults={access:[10,20,30,40,50],creation:[80,90,0],sum:[10,20,30,40,50],minmax:[4,-2,7,-5,3],count:[0,3,4,-2],sorted:[1,4,2],complexity:[1,2,3,4]};
-export default function ArrayConceptVisual({mode}){
+export default function ArrayConceptVisual({mode}){const [open,O]=useState(false);return <div className="conceptvisual"><button type="button" aria-expanded={open} onClick={()=>O(v=>!v)}>{open?'− Hide visualization':'▶ Show visualization'}</button><div hidden={!open}>{open||null}<ArrayConceptTrace mode={mode}/></div></div>}
+function ArrayConceptTrace({mode}){
 const initial=defaults[mode];const [a,A]=useState(initial);const [raw,R]=useState(initial.join(', '));const [step,S]=useState(0);const [index,J]=useState(0);const [value,V]=useState(35);const [error,E]=useState('');const [length,L]=useState(initial.length);const [target,T]=useState('even');
 function apply(b){A(b);R(b.join(', '));S(0);J(0);E('')}
 function parse(){const b=raw.trim()===''?[]:raw.split(',').map(x=>x.trim()===''?NaN:Number(x));if(b.length>12||b.some(x=>!Number.isInteger(x)||Math.abs(x)>100000)){E('Enter up to 12 integers between -100000 and 100000, separated by commas.');return}apply(b)}
