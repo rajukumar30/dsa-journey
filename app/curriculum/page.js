@@ -1,5 +1,42 @@
 'use client';
+
+import { useState } from 'react';
 import NavIcon from '../NavIcon';
-import {useState} from 'react';
 import curriculum from '../curriculum.json';
-export default function Curriculum(){const [query,Q]=useState('');const filtered=curriculum.filter(d=>JSON.stringify(d).toLowerCase().includes(query.toLowerCase()));return <><header className="top"><a className="brand" href="/"><span className="logo">J</span><strong>DSA Journey</strong></a><span className="headercaption">Java · 60-day learning path</span></header><nav className="navigation" aria-label="Main navigation"><a href="/"><NavIcon name="Dashboard"/><span className="navlabel">Dashboard</span></a><a href="/?view=Notes"><NavIcon name="Learn"/><span className="navlabel">Learn</span></a><a href="/curriculum" aria-current="page"><NavIcon name="Curriculum"/><span className="navlabel">Curriculum</span></a><a href="/?view=Progress"><NavIcon name="My progress"/><span className="navlabel">My progress</span></a></nav><main><p className="eyebrow">COURSE REFERENCE · 60 DAYS</p><h1>Complete DSA curriculum</h1><p>Follow this sequence. Each day includes theory, Java examples, visual dry runs, complexity, MCQs, foundational practice, LeetCode and revision. Advance difficulty only after independent practice.</p><label>Search topic, algorithm or day<input value={query} onChange={e=>Q(e.target.value)} placeholder="e.g. binary search"/></label><p>{filtered.length} of 60 days</p>{[...new Set(filtered.map(d=>d.topic))].map(topic=><section key={topic}><h2>{topic}</h2>{filtered.filter(d=>d.topic===topic).map(d=><details key={d.day} className="example"><summary><strong>Day {d.day} · {d.subtopic}</strong></summary><p><a className="lessonlink" href={'/curriculum/'+d.day}>{d.day===1?'Open lesson & revision':'View lesson syllabus'} →</a></p><h3>Concepts and algorithms</h3><ul>{d.algorithms.map(a=><li key={a}>{a}</li>)}</ul><p>Suggested practice: {d.practice.split(',').map((v,i)=><span key={i}>{i?', ':''}{v}</span>)}</p><p>Review after 1, 3, 7 and 15 days.</p></details>)}</section>)}</main></>}
+import { useCurriculumProgress } from '../CurriculumProgress';
+
+export default function Curriculum() {
+  const [query, setQuery] = useState('');
+  const [availableOnly, setAvailableOnly] = useState(false);
+  const rows = useCurriculumProgress();
+  const available = new Set(rows?.map(row => row.day) || []);
+  const search = query.toLowerCase().trim();
+  const filtered = curriculum.filter(d => (!availableOnly || available.has(d.day)) &&
+    [d.day, 'day ' + d.day, d.topic, d.subtopic, d.practice, ...d.algorithms].some(value => String(value).toLowerCase().includes(search)));
+  const groups = [...new Set(filtered.map(d => d.topic))];
+  const links = [['Dashboard','/'],['Learn','/curriculum/' + (rows?.at(-1)?.day || 1)],['Curriculum','/curriculum'],['My progress','/?view=Progress']];
+
+  return <>
+    <header className="top"><a className="brand" href="/"><span className="logo" aria-hidden="true">[ ]</span><strong>DSA Journey</strong></a><span className="headercaption">JAVA LEARNING WORKSPACE</span></header>
+    <nav className="navigation" aria-label="Main navigation">{links.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Curriculum' ? 'page' : undefined}><NavIcon name={label}/><span className="navlabel">{label}</span></a>)}</nav>
+    <main className="studio-roadmap">
+      <div className="studio-roadmap-hero"><span className="studio-kicker">THE 60-DAY PATH</span><h1>Curriculum</h1><p>Find the topic you want to study, see what’s available now, or look ahead to what’s next.</p></div>
+      <div className="studio-search-panel">
+        <label htmlFor="topic-search">Find a day, topic or algorithm</label>
+        <input id="topic-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Try “binary search” or “day 2”"/>
+        <div className="studio-filters">
+          <button type="button" aria-pressed={!availableOnly} onClick={() => setAvailableOnly(false)}>All days</button>
+          <button type="button" aria-pressed={availableOnly} onClick={() => setAvailableOnly(true)}>Available now{rows ? ' (' + available.size + ')' : ''}</button>
+          <small role="status">{filtered.length} {filtered.length === 1 ? 'day' : 'days'}</small>
+        </div>
+      </div>
+      {groups.length === 0 && <p>No days match your filters.</p>}
+      {groups.map(topic => <section key={topic} className="studio-road-group"><h2>{topic}</h2>
+        {filtered.filter(d => d.topic === topic).map(d => <details key={d.day}>
+          <summary><span className="studio-index">{String(d.day).padStart(2,'0')}</span><strong>{d.subtopic}</strong>{rows && <span className="studio-status" data-ready={available.has(d.day)}>{available.has(d.day) ? 'Available' : 'Upcoming'}</span>}<span className="studio-disclosure" aria-hidden="true">+</span></summary>
+          <div className="studio-road-detail"><p>{d.algorithms.join(' · ')}</p><p>Suggested practice: {d.practice}</p><a href={'/curriculum/' + d.day}>{available.has(d.day) ? 'Open Day ' + d.day : 'View syllabus'} →</a></div>
+        </details>)}
+      </section>)}
+    </main>
+  </>;
+}

@@ -1,0 +1,550 @@
+{
+  "day": 2,
+  "notes": [
+    {
+      "title": "Linear search",
+      "body": "When an array is not sorted, scan from left to right. Stop at the first match; return -1 only after checking every element. Best case O(1), worst case O(n), O(1) auxiliary space.",
+      "code": "int firstIndex(int[] a, int target) {\n    for (int i = 0; i < a.length; i++) {\n        if (a[i] == target) return i;\n    }\n    return -1;\n}",
+      "steps": [
+        {
+          "values": [
+            8,
+            3,
+            6,
+            3
+          ],
+          "active": [
+            0
+          ],
+          "label": "i = 0: 8 is not the target 3."
+        },
+        {
+          "values": [
+            8,
+            3,
+            6,
+            3
+          ],
+          "active": [
+            1
+          ],
+          "label": "i = 1: 3 matches, so return 1. Do not continue to the later duplicate."
+        }
+      ]
+    },
+    {
+      "title": "Insertion and deletion",
+      "body": "A Java array has a fixed length. With spare capacity, inserting into the logical contents shifts right from the end; deleting shifts left starting at the removed index. Use a separate size variable. Without spare capacity, allocate a new array for insertion. Both operations can take O(n) time.",
+      "code": "// Insert 9 at index 1 with one spare slot.\nint[] a = {4, 7, 2, 0};\nint size = 3, pos = 1;\nfor (int i = size; i > pos; i--) a[i] = a[i - 1];\na[pos] = 9;\nsize++;\n\n// Delete the element at index 2.\npos = 2;\nfor (int i = pos; i < size - 1; i++) a[i] = a[i + 1];\nsize--; // indexes >= size are outside the logical contents",
+      "steps": [
+        {
+          "values": [
+            4,
+            7,
+            2,
+            null
+          ],
+          "active": [],
+          "label": "Before insertion, size is 3. The fourth slot is available."
+        },
+        {
+          "values": [
+            4,
+            7,
+            2,
+            2
+          ],
+          "active": [
+            2,
+            3
+          ],
+          "label": "Shift 2 from index 2 to 3."
+        },
+        {
+          "values": [
+            4,
+            7,
+            7,
+            2
+          ],
+          "active": [
+            1,
+            2
+          ],
+          "label": "Shift 7 from index 1 to 2."
+        },
+        {
+          "values": [
+            4,
+            9,
+            7,
+            2
+          ],
+          "active": [
+            1
+          ],
+          "label": "Write 9 at index 1; size becomes 4."
+        },
+        {
+          "values": [
+            4,
+            9,
+            2,
+            null
+          ],
+          "active": [
+            2
+          ],
+          "label": "Delete index 2: move the last value left and shrink the logical size."
+        }
+      ]
+    },
+    {
+      "title": "Reversal with two pointers",
+      "body": "For in-place reversal, swap the outermost values, move both pointers inward, and stop when they meet or cross. Values outside the pointers are already final. This costs O(n) time and O(1) additional space.",
+      "code": "void reverse(int[] a, int left, int right) {\n    while (left < right) {\n        int temp = a[left];\n        a[left++] = a[right];\n        a[right--] = temp;\n    }\n}",
+      "steps": [
+        {
+          "values": [
+            2,
+            5,
+            8,
+            9
+          ],
+          "active": [
+            0,
+            3
+          ],
+          "label": "Swap index 0 with index 3."
+        },
+        {
+          "values": [
+            9,
+            5,
+            8,
+            2
+          ],
+          "active": [
+            1,
+            2
+          ],
+          "label": "Swap index 1 with index 2."
+        },
+        {
+          "values": [
+            9,
+            8,
+            5,
+            2
+          ],
+          "active": [],
+          "label": "The pointers crossed. The array is reversed."
+        }
+      ]
+    },
+    {
+      "title": "Right rotation",
+      "body": "Rotation wraps values around the end while preserving their circular order. For a non-empty array, reduce k modulo n. Reverse the whole array, then reverse the first k values and the remaining values. A negative k can represent left rotation; Math.floorMod gives a non-negative shift.",
+      "code": "void rotateRight(int[] a, int k) {\n    if (a.length == 0) return;\n    int shift = Math.floorMod(k, a.length);\n    if (shift == 0) return;\n    reverse(a, 0, a.length - 1);\n    reverse(a, 0, shift - 1);\n    reverse(a, shift, a.length - 1);\n}",
+      "steps": [
+        {
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "active": [],
+          "label": "Rotate right by 2: the last two values must become the prefix."
+        },
+        {
+          "values": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Reverse the full array."
+        },
+        {
+          "values": [
+            4,
+            5,
+            3,
+            2,
+            1
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "label": "Reverse the first two values."
+        },
+        {
+          "values": [
+            4,
+            5,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            2,
+            3,
+            4
+          ],
+          "label": "Reverse the remaining values. The final answer is [4,5,1,2,3]."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    [
+      "Where does a left-to-right search return for [6,4,4], target 4?",
+      [
+        "0",
+        "1",
+        "2"
+      ],
+      1,
+      "Index 1 is the first matching position."
+    ],
+    [
+      "What is the worst-case cost of linear search on n unsorted values?",
+      [
+        "O(log n)",
+        "O(n)",
+        "O(1)"
+      ],
+      1,
+      "The target can be absent or at the last index."
+    ],
+    [
+      "Why shift from right to left during insertion?",
+      [
+        "It avoids overwriting a value not yet copied",
+        "It sorts the array",
+        "It changes the physical array length"
+      ],
+      0,
+      "Move later values out of the way before copying earlier ones."
+    ],
+    [
+      "For deletion inside an array with a logical size, shift values in which direction?",
+      [
+        "Right",
+        "Left",
+        "No shift is needed"
+      ],
+      1,
+      "Later values move toward the removed index to fill the gap."
+    ],
+    [
+      "For size 3 and capacity 5, which position appends an element?",
+      [
+        "2",
+        "3",
+        "5"
+      ],
+      1,
+      "The occupied positions are 0 through 2; position 3 is the first spare slot."
+    ],
+    [
+      "What stops the reversal loop?",
+      [
+        "left >= right",
+        "left == 0",
+        "right == a.length"
+      ],
+      0,
+      "Matching pointers mean a middle element needs no swap; crossed pointers mean all pairs are done."
+    ],
+    [
+      "How many swaps reverse a length-5 array?",
+      [
+        "2",
+        "3",
+        "5"
+      ],
+      0,
+      "There are two pairs, and the center element does not move."
+    ],
+    [
+      "What is [1,2,3,4] rotated right by 1?",
+      [
+        "[2,3,4,1]",
+        "[4,3,2,1]",
+        "[4,1,2,3]"
+      ],
+      2,
+      "The last value wraps to the front, and the others shift right."
+    ],
+    [
+      "For n=5, what shift is equivalent to rotating right by 12?",
+      [
+        "5",
+        "2",
+        "3"
+      ],
+      1,
+      "Two complete cycles do not change the array; 12 % 5 is 2."
+    ],
+    [
+      "What must you check before taking k modulo the array length?",
+      [
+        "Whether k is even",
+        "Whether the array is empty",
+        "Whether the array is sorted"
+      ],
+      1,
+      "Remainder by zero throws an ArithmeticException."
+    ],
+    [
+      "What extra space does the three-reversal rotation use when it mutates the input?",
+      [
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      1,
+      "The helper uses only pointers and one temporary value."
+    ],
+    [
+      "What is Math.floorMod(-1, 5)?",
+      [
+        "-1",
+        "0",
+        "4"
+      ],
+      2,
+      "A left rotation of 1 is equivalent to a right rotation of 4."
+    ]
+  ],
+  "practice": [
+    {
+      "title": "Find first occurrence",
+      "task": "Return the first index of target, or -1 if it is absent.",
+      "example": "[8,3,6,3], target = 3 → 1",
+      "method": "firstIndex",
+      "type": "int",
+      "parameter": "Target",
+      "hints": [
+        "Start at index 0.",
+        "Compare the current value to target.",
+        "Return immediately on the first match.",
+        "Do not return -1 inside the loop.",
+        "Return -1 after the loop."
+      ],
+      "edges": "Empty array; duplicate target; absent target.",
+      "brute": "One linear scan is enough; sorting would lose the original indices.",
+      "optimal": "Scan left to right and stop at the first match. Worst-case O(n) time and O(1) extra space.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int firstIndex(int[] arr, int target) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Reverse an array",
+      "task": "Return a reversed copy. Do not change the input.",
+      "example": "[2,5,8,9] → [9,8,5,2]",
+      "method": "reversed",
+      "type": "int[]",
+      "parameter": null,
+      "hints": [
+        "Allocate an output array.",
+        "Output length matches input length.",
+        "Find the last index.",
+        "Map i to length - 1 - i.",
+        "Return the output array."
+      ],
+      "edges": "Empty array; odd length; repeated values.",
+      "brute": "Reverse a cloned copy using two pointers.",
+      "optimal": "Fill the output directly in one pass. O(n) time and O(1) extra working space apart from the output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] reversed(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Delete a value by index",
+      "task": "Return a new array with the element at index removed. If the index is out of range, return an unchanged copy.",
+      "example": "[4,7,2], index = 1 → [4,2]",
+      "method": "deleteAt",
+      "type": "int[]",
+      "parameter": "Index",
+      "hints": [
+        "Check index bounds first.",
+        "Allocate a result shorter by 1.",
+        "Copy everything before the chosen index.",
+        "Skip the removed element.",
+        "Copy the suffix one slot earlier."
+      ],
+      "edges": "First/last index; empty input; invalid index.",
+      "brute": "Copy into a list, remove by position, then copy back to an array.",
+      "optimal": "Copy the unaffected prefix and shifted suffix directly. O(n) time and O(1) extra working space apart from output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] deleteAt(int[] arr, int index) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Rotate an array to the right",
+      "task": "Return a copy rotated right by k. Negative k rotates left; empty input returns an empty array.",
+      "example": "[1,2,3,4,5], k = 2 → [4,5,1,2,3]",
+      "method": "rotatedRight",
+      "type": "int[]",
+      "parameter": "Shift k",
+      "hints": [
+        "Handle empty input first.",
+        "Use Math.floorMod(k, n).",
+        "Each value moves by the same shift.",
+        "Wrap the destination with % n.",
+        "Return the filled output."
+      ],
+      "edges": "Zero shift; shift > length; negative shift; empty input.",
+      "brute": "After reducing k, repeat a one-step right shift k times. O(n × k) time.",
+      "optimal": "Place each input at (i + normalizedShift) % n. O(n) time and O(1) extra working space apart from output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] rotatedRight(int[] arr, int k) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Find last occurrence",
+      "task": "Return the last index of target, or -1 if it is absent.",
+      "example": "[7,2,7,9], target = 7 → 2",
+      "method": "lastIndex",
+      "type": "int",
+      "parameter": "Target",
+      "hints": [
+        "Start at the last index.",
+        "Move right to left.",
+        "Return as soon as you find the target.",
+        "Check the loop still visits index 0.",
+        "When there is no match, return -1."
+      ],
+      "edges": "Only match at 0; all values match; absent; empty.",
+      "brute": "Scan left to right and remember the latest match.",
+      "optimal": "Scan from the end to allow early exit. Worst-case O(n) time and O(1) extra space.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int lastIndex(int[] arr, int target) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Insert a value at the front",
+      "task": "Return a new array with value at index 0 and all original values immediately after it.",
+      "example": "[4,7,2], value = 9 → [9,4,7,2]",
+      "method": "prepend",
+      "type": "int[]",
+      "parameter": "Value",
+      "hints": [
+        "The physical array cannot grow.",
+        "Allocate one additional slot.",
+        "Put value in slot 0.",
+        "Move each original i to destination i + 1.",
+        "Check the empty-input case."
+      ],
+      "edges": "Empty input; zero or negative value; duplicate value.",
+      "brute": "Create a temporary list with the new value and all existing values, then convert to an array.",
+      "optimal": "Fill the new array directly. O(n) time and O(1) extra working space apart from output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] prepend(int[] arr, int value) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Reverse only the suffix",
+      "task": "Return a copy in which only the range from start through the last element is reversed. If start is out of range, return an unchanged copy.",
+      "example": "[1,2,3,4,5], start = 2 → [1,2,5,4,3]",
+      "method": "reverseSuffix",
+      "type": "int[]",
+      "parameter": "Start index",
+      "hints": [
+        "Copy the input first.",
+        "Check that start is within bounds.",
+        "Set left to start and right to the last index.",
+        "Swap and advance both pointers.",
+        "Stop at left >= right."
+      ],
+      "edges": "Start 0; last index; invalid index; empty array.",
+      "brute": "Copy the prefix, then append suffix values in reverse order.",
+      "optimal": "Clone the input and use exactly one swap per pair in the suffix. O(n) total time and O(1) extra working space apart from output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] reverseSuffix(int[] arr, int start) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Move zeroes to the end",
+      "task": "Return a copy with all zeroes at the end. Preserve the order of all nonzero values.",
+      "example": "[0,3,0,-1,2] → [3,-1,2,0,0]",
+      "method": "zeroesLast",
+      "type": "int[]",
+      "parameter": null,
+      "hints": [
+        "Preserve the relative order.",
+        "Keep a separate write index.",
+        "Copy nonzero values in encounter order.",
+        "Java initializes a new int array to zero.",
+        "Return the result."
+      ],
+      "edges": "All zeroes; no zeroes; negative values; empty input.",
+      "brute": "Shift each zero to the end one by one. Worst-case O(n²) time.",
+      "optimal": "Write nonzero values directly into the output prefix and leave the remaining slots as zero. O(n) time and O(1) extra working space apart from output.",
+      "constraints": "0–100 values; each is an integer from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] zeroesLast(int[] arr) {\n        // Write your solution here\n    }\n}"
+    }
+  ],
+  "challenge": [
+    {
+      "title": "344 · Reverse String",
+      "task": "Reverse the given character array in place.",
+      "example": "['h','e','l','l','o'] → ['o','l','l','e','h']",
+      "constraints": "1 ≤ s.length ≤ 100000. Use O(1) extra space.",
+      "starter": "class Solution {\n    public void reverseString(char[] s) {\n        // Write your solution here\n    }\n}",
+      "edges": "One character; odd and even lengths.",
+      "hints": [
+        "Use two pointers.",
+        "Start at opposite ends.",
+        "Swap via a temporary variable.",
+        "Move both pointers inward.",
+        "Stop when left is not less than right."
+      ],
+      "brute": "Allocate a reversed copy and copy it back; violates the extra-space constraint.",
+      "optimal": "Swap outer pairs in place. O(n) time and O(1) auxiliary space."
+    },
+    {
+      "title": "189 · Rotate Array",
+      "task": "Rotate the given integer array in place to the right by k steps.",
+      "example": "[1,2,3,4,5,6,7], k = 3 → [5,6,7,1,2,3,4]",
+      "constraints": "1 ≤ nums.length ≤ 100000; k is non-negative.",
+      "starter": "class Solution {\n    public void rotate(int[] nums, int k) {\n        // Write your solution here\n    }\n}",
+      "edges": "k=0; k equals length; k exceeds length; length 1.",
+      "hints": [
+        "Reduce k modulo length.",
+        "Reversing the whole array brings the needed suffix to the front.",
+        "The prefix is in reverse order.",
+        "Reverse the prefix of length k.",
+        "Reverse the remaining suffix."
+      ],
+      "brute": "Shift once for each normalized step. O(n × k) worst-case time.",
+      "optimal": "Reverse the entire array, then each of the two blocks. O(n) time and O(1) auxiliary space."
+    }
+  ],
+  "links": [
+    "https://leetcode.com/problems/reverse-string/",
+    "https://leetcode.com/problems/rotate-array/"
+  ],
+  "preInterview": [
+    "Why is binary search not a safe default on an unsorted array?",
+    "What differs between array capacity and logical size?",
+    "Why do insertion and deletion shift in opposite directions?"
+  ],
+  "postInterview": [
+    "Show why the rightward insertion loop must start at the end.",
+    "What is the two-pointer invariant for array reversal?",
+    "Derive the right rotation destination and explain why floorMod helps."
+  ],
+  "revision": [
+    1,
+    3,
+    7,
+    15
+  ]
+}
