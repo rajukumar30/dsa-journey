@@ -16,6 +16,20 @@ for (const [i,[method,type,expected,inputs]] of day2.entries()) {
   const hasParam=inputs.some(([,arg])=>arg!==undefined);
   tests['d2-'+i]={method,type,expected,hasParam,allowEmpty:true,cases:inputs.map(([a,arg])=>[a,expected(a,arg),arg])};
 }
+
+const prefix=(a,reducer,seed)=>{let state=seed;return a.map((value,i)=>state=reducer(state,value,i));};
+const day3=[
+ ['runningSum','int[]',a=>prefix(a,(s,x)=>s+x,0),[[[3,-2,5,0],[3,1,6,6]],[[],[]],[[0,0],[0,0]],[[-3,-1,8],[-3,-4,4]],[[10000,10000],[10000,20000]]]],
+ ['runningMin','int[]',a=>prefix(a,(s,x)=>Math.min(s,x),Infinity),[[[7,4,6,2],[7,4,4,2]],[[],[]],[[6,7,8],[6,6,6]],[[-2,-5,-4],[-2,-5,-5]],[[4,4],[4,4]]]],
+ ['bestTrade','int',a=>{let min=Infinity,best=0;for(const x of a){const gain=x-min;if(gain>best)best=gain;if(x<min)min=x;}return best;},[[[7,1,5,3,6,4],5],[[8,5,4,1],0],[[9,1],0],[[1,9],8],[[3,3,3],0],[[2],0],[[],0]]],
+ ['longestOnes','int',a=>{let run=0,best=0;for(const x of a){run=x===1?run+1:0;if(run>best)best=run;}return best;},[[[1,1,0,1,1,1],3],[[],0],[[0,0],0],[[1,1,1],3],[[1,9,1,1,-1,1],2]]],
+ ['runningMax','int[]',a=>prefix(a,(s,x)=>Math.max(s,x),-Infinity),[[[-3,-8,-1,-2],[-3,-3,-1,-1]],[[],[]],[[7],[7]],[[2,4,4,1],[2,4,4,4]],[[0,-1,2],[0,0,2]]]],
+ ['rangeSum','int',(a,end)=>end<0||end>=a.length?0:a.slice(0,end+1).reduce((sum,x)=>sum+x,0),[[[2,-1,4,3],5,2],[[2,3],2,0],[[2,3],5,1],[[2,3],0,2],[[2,3],0,-1],[[],0,0]]]
+];
+for (const [i,[method,type,expected,cases]] of day3.entries()) {
+  tests['d3-'+i]={method,type,expected,cases,hasParam:i===5,allowEmpty:true};
+}
+
 const verdictInput=(a,arg)=>JSON.stringify(arg===undefined?a:{array:a,parameter:arg});
 const verdictValue=e=>Array.isArray(e)?JSON.stringify(e):String(e);
 function passedCases(output,cases){const lines=String(output??'').split(/\r?\n/).map(s=>s.trim().replace(/\s+/g,' '));return cases.filter(([a,e,arg],i)=>lines.includes('Case '+(i+1)+' | input '+verdictInput(a,arg)+' | expected '+verdictValue(e)+' | actual '+verdictValue(e)+' | PASS')).length;}

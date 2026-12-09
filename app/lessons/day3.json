@@ -1,0 +1,330 @@
+{
+  "day": 3,
+  "notes": [
+    {
+      "trace": "sum",
+      "values": [
+        3,
+        -2,
+        5,
+        0
+      ],
+      "title": "Running sum: reuse the previous prefix",
+      "body": "Start with the brute-force definition: the answer at index i is the sum of a[0] through a[i]. Recomputing each prefix gives 1 + 2 + … + n additions. Instead, the new prefix is the previous prefix plus a[i]. Before iteration i, total holds exactly the sum before i; after the addition it includes a[i]. Negative values and zero need no special logic. With unrestricted integers use long when totals may exceed int. O(n) time and O(1) working space apart from the output.",
+      "code": "int[] prefix = new int[a.length];\nint total = 0;\nfor (int i = 0; i < a.length; i++) {\n    total += a[i];\n    prefix[i] = total;\n}"
+    },
+    {
+      "trace": "bounds",
+      "values": [
+        7,
+        4,
+        6,
+        2
+      ],
+      "title": "Running min and max: keep only what matters",
+      "body": "If an interview asks for the smallest or largest element seen so far, a sorted copy is unnecessary and loses the original order. After processing i, the two trackers are the smallest and largest values in a[0..i]. Seed from the first element, not zero; zero corrupts the minimum of all-positive arrays and the maximum of all-negative ones. Return an empty result or document an explicit empty-input policy. One pass is O(n), with O(1) working space.",
+      "code": "if (a.length > 0) {\n    int min = a[0], max = a[0];\n    for (int i = 1; i < a.length; i++) {\n        if (a[i] < min) min = a[i];\n        if (a[i] > max) max = a[i];\n    }\n}"
+    },
+    {
+      "trace": "stock",
+      "values": [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+      ],
+      "title": "One stock trade: buy before selling",
+      "body": "Brute force picks every buy day and later sell day, taking O(n²). Fix a sell day: only the cheapest earlier buy can produce the highest profit for that day. Before evaluating a sell, minBuy is the minimum of strictly earlier prices. Calculate the candidate first, then update minBuy. Start best at zero to allow no trade. A falling array, one price, or empty input therefore gives zero. O(n) time and O(1) auxiliary space.",
+      "code": "if (prices.length < 2) return 0;\nint minBuy = prices[0], best = 0;\nfor (int i = 1; i < prices.length; i++) {\n    int profit = prices[i] - minBuy;\n    if (profit > best) best = profit;\n    if (prices[i] < minBuy) minBuy = prices[i];\n}\nreturn best;"
+    },
+    {
+      "trace": "ones",
+      "values": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "title": "Streaks: current state is not the best so far",
+      "body": "In a run-length problem, current counts the uninterrupted streak ending at i. Best stores the maximum over all prefixes. These trackers are different: an interruption resets current but cannot erase past best. Update best while reading each matching value so a streak at the end is not missed. This turns repeated scans from every start into one O(n) pass with O(1) auxiliary space.",
+      "code": "int current = 0, best = 0;\nfor (int x : a) {\n    current = x == 1 ? current + 1 : 0;\n    if (current > best) best = current;\n}\nreturn best;"
+    }
+  ],
+  "quiz": [
+    [
+      "What is the running sum of [3,-2,5,0]?",
+      [
+        "[3,-2,5,0]",
+        "[3,1,6,6]",
+        "[3,5,0,0]",
+        "[0,3,1,6]"
+      ],
+      1,
+      "Each output includes the current value: 3, then 1, then 6, then 6."
+    ],
+    [
+      "What is the cost of recomputing every prefix from scratch?",
+      [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      3,
+      "The number of additions grows as 1 + 2 + ... + n."
+    ],
+    [
+      "Why does initializing running maximum to zero fail on [-8,-3,-5]?",
+      [
+        "It treats zero as if it appeared",
+        "It sorts the array",
+        "It reverses the signs",
+        "It skips the final value"
+      ],
+      0,
+      "Zero beats every negative price but is not a member of the array."
+    ],
+    [
+      "Before evaluating a stock sell at i, minBuy holds what?",
+      [
+        "The maximum later price",
+        "The current price only",
+        "The minimum price before i",
+        "The global minimum, including future prices"
+      ],
+      2,
+      "A valid purchase must occur before selling."
+    ],
+    [
+      "What should [8,5,4,1] return for best single-trade profit?",
+      [
+        "7",
+        "3",
+        "-1",
+        "0"
+      ],
+      3,
+      "There is no profitable buy-then-sell trade, so choose no trade."
+    ],
+    [
+      "Why is choosing the global minimum and then merely subtracting it from the global maximum unsafe?",
+      [
+        "They may occur in the wrong time order",
+        "It always returns zero",
+        "It only works for arrays of length 2",
+        "It requires a prefix array"
+      ],
+      0,
+      "For [9,1], the maximum occurs before the minimum: buying at 1 and selling at 9 is impossible."
+    ],
+    [
+      "What happens to current and best on the zero in [1,1,0]?",
+      [
+        "Both become 0",
+        "Current becomes 0; best stays 2",
+        "Current stays 2; best becomes 0",
+        "Both become 3"
+      ],
+      1,
+      "The zero ends the current streak, but prior evidence of a streak of two remains."
+    ],
+    [
+      "When should a Java running sum use long?",
+      [
+        "Only when no value is negative",
+        "Only when the array has even length",
+        "When a prefix can exceed int range",
+        "Never, because array values are int"
+      ],
+      2,
+      "A sum can overflow even when every individual value fits in int."
+    ]
+  ],
+  "practice": [
+    {
+      "title": "Running sum",
+      "method": "runningSum",
+      "type": "int[]",
+      "task": "Return the inclusive running sum at every index. Leave the input unchanged.",
+      "example": "[3,-2,5,0] → [3,1,6,6]",
+      "hints": [
+        "Create an output of the same length.",
+        "Start a running total at zero.",
+        "Add the current value before writing it.",
+        "Write the total at the same index.",
+        "Return the output after the loop."
+      ],
+      "edges": "Empty input, negative values, zeros.",
+      "brute": "For each i, sum from index 0 through i. That repeats work and costs O(n²).",
+      "optimal": "Carry one total forward. O(n) time and O(1) auxiliary space apart from the output.",
+      "parameter": null,
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] runningSum(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Running minimum",
+      "method": "runningMin",
+      "type": "int[]",
+      "task": "Return the smallest value seen so far at every index, including the current value.",
+      "example": "[7,4,6,2] → [7,4,4,2]",
+      "hints": [
+        "Handle empty input.",
+        "Seed your minimum using the first value, not zero.",
+        "Check whether the current value is smaller.",
+        "Write the updated minimum.",
+        "Return all prefix minima."
+      ],
+      "edges": "All positive, all negative, duplicates, empty array.",
+      "brute": "Rescan each prefix for its minimum. O(n²) time.",
+      "optimal": "Keep one minimum across iterations. O(n) time, O(1) auxiliary space apart from the output.",
+      "parameter": null,
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] runningMin(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Best single-trade profit",
+      "method": "bestTrade",
+      "type": "int",
+      "task": "Return the maximum profit from one buy followed by one later sell. Return 0 if there is no profitable trade.",
+      "example": "[7,1,5,3,6,4] → 5",
+      "hints": [
+        "Consider a sell day.",
+        "Its best buy price is the smallest earlier price.",
+        "Track that earlier minimum in one variable.",
+        "Evaluate the selling profit before updating the minimum.",
+        "Keep the best nonnegative profit."
+      ],
+      "edges": "Empty array, one price, equal prices, decreasing prices.",
+      "brute": "Try all ordered buy/sell pairs; O(n²).",
+      "optimal": "Track the minimum prior price and best profit. O(n) time, O(1) extra space.",
+      "parameter": null,
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int bestTrade(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Longest run of ones",
+      "method": "longestOnes",
+      "type": "int",
+      "task": "Return the longest consecutive streak of values equal to 1. Every other value breaks the streak.",
+      "example": "[1,1,0,1,1,1] → 3",
+      "hints": [
+        "Track the current streak and the best streak.",
+        "Extend the streak only for a 1.",
+        "Reset for every value other than 1.",
+        "Compare each new current streak with the best.",
+        "Return the best after the loop."
+      ],
+      "edges": "Empty array, no ones, longest streak at the end.",
+      "brute": "For each start position, walk forward while values are 1. O(n²) in an all-ones array.",
+      "optimal": "Scan once, resetting the streak on any non-one. O(n) time, O(1) space.",
+      "parameter": null,
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int longestOnes(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Running maximum",
+      "method": "runningMax",
+      "type": "int[]",
+      "task": "Return the largest value seen so far at every index. Do not mutate the input.",
+      "example": "[-3,-8,-1,-2] → [-3,-3,-1,-1]",
+      "hints": [
+        "Allocate output.",
+        "Return empty output for empty input.",
+        "Seed max with the first value.",
+        "Update max before writing each result.",
+        "Return the output."
+      ],
+      "edges": "All negative values, empty array, equal values.",
+      "brute": "Scan each prefix separately, O(n²).",
+      "optimal": "Carry a single maximum through the loop. O(n) time, O(1) extra space apart from output.",
+      "parameter": null,
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int[] runningMax(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "Inclusive range sum",
+      "method": "rangeSum",
+      "type": "int",
+      "task": "Return the sum from index 0 through end, inclusive. Return 0 for end outside the array.",
+      "example": "[2,-1,4,3], end = 2 → 5",
+      "hints": [
+        "Check that end is a valid index.",
+        "Start at index 0.",
+        "Add one value per step.",
+        "Include the element at end.",
+        "For many queries, compare this with a precomputed prefix array."
+      ],
+      "edges": "Negative or out of bounds end, empty array, end at first or last element.",
+      "brute": "For a single query, scan the requested prefix.",
+      "optimal": "O(end + 1) for one query. For repeated queries, build prefix sums once, then answer each in O(1).",
+      "parameter": "End index",
+      "constraints": "0–100 integers; each value is from -10000 to 10000.",
+      "starter": "class Solution {\n    public int rangeSum(int[] arr, int end) {\n        // Write your solution here\n    }\n}"
+    }
+  ],
+  "challenge": [
+    {
+      "title": "121 · Best Time to Buy and Sell Stock",
+      "method": "bestTrade",
+      "type": "int",
+      "task": "Return the maximum profit from one buy followed by one later sell. Return 0 if there is no profitable trade.",
+      "example": "[7,1,5,3,6,4] → 5",
+      "hints": [
+        "Consider a sell day.",
+        "Its best buy price is the smallest earlier price.",
+        "Track that earlier minimum in one variable.",
+        "Evaluate the selling profit before updating the minimum.",
+        "Keep the best nonnegative profit."
+      ],
+      "edges": "Empty array, one price, equal prices, decreasing prices.",
+      "brute": "Try all ordered buy/sell pairs; O(n²).",
+      "optimal": "Track the minimum prior price and best profit. O(n) time, O(1) extra space.",
+      "parameter": null,
+      "constraints": "Follow the input bounds on LeetCode.",
+      "starter": "class Solution {\n    public int maxProfit(int[] arr) {\n        // Write your solution here\n    }\n}"
+    },
+    {
+      "title": "485 · Max Consecutive Ones",
+      "method": "longestOnes",
+      "type": "int",
+      "task": "Return the longest consecutive streak of values equal to 1. Every other value breaks the streak.",
+      "example": "[1,1,0,1,1,1] → 3",
+      "hints": [
+        "Track the current streak and the best streak.",
+        "Extend the streak only for a 1.",
+        "Reset for every value other than 1.",
+        "Compare each new current streak with the best.",
+        "Return the best after the loop."
+      ],
+      "edges": "Empty array, no ones, longest streak at the end.",
+      "brute": "For each start position, walk forward while values are 1. O(n²) in an all-ones array.",
+      "optimal": "Scan once, resetting the streak on any non-one. O(n) time, O(1) space.",
+      "parameter": null,
+      "constraints": "LeetCode inputs are binary; follow its length bounds.",
+      "starter": "class Solution {\n    public int findMaxConsecutiveOnes(int[] arr) {\n        // Write your solution here\n    }\n}"
+    }
+  ],
+  "links": [
+    "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "https://leetcode.com/problems/max-consecutive-ones/"
+  ],
+  "preInterview": [
+    "Why does a running sum avoid duplicate work?",
+    "What invariant would you use to explain a running minimum?"
+  ],
+  "postInterview": [
+    "Explain why an optimal buy for a fixed sell day depends only on the earlier minimum.",
+    "Give a counterexample to using global min and max without checking their order.",
+    "When would you store an entire prefix array rather than one running total?"
+  ],
+  "revision": [
+    1,
+    3,
+    7,
+    15
+  ]
+}

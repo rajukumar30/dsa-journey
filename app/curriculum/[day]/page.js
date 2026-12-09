@@ -2,6 +2,7 @@
 import {Interview,Guidance,RevisionPlan,Challenge} from '../../LessonSupport';
 import PracticeEditor from '../../PracticeEditor';
 import NavIcon from '../../NavIcon';
+import {runningTrace} from './runningTrace';
 import {useParams} from 'next/navigation';
 import {useEffect,useState} from 'react';
 import curriculum from '../../curriculum.json';
@@ -20,12 +21,18 @@ function LessonTrace({steps}) {
   <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button type="button" disabled={active===0} onClick={()=>setActive(i=>i-1)}>Previous step</button><button type="button" disabled={active===steps.length-1} onClick={()=>setActive(i=>i+1)}>Next step</button><button type="button" disabled={active===0} onClick={()=>setActive(0)}>Reset trace</button></div>
  </div>;
 }
+function EditableTrace({note}) {
+ const [input,Input]=useState(JSON.stringify(note.values)),[array,ArrayValue]=useState(note.values),[error,ErrorText]=useState(''),[revision,Rev]=useState(0);
+ function update(raw){try{const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||parsed.length>12||!parsed.every(x=>Number.isInteger(x)&&Math.abs(x)<=10000))throw new Error();ArrayValue(parsed);ErrorText('');Rev(x=>x+1);}catch{ErrorText('Enter a JSON array with up to 12 integers from -10000 to 10000.');}}
+ function replace(values){const s=JSON.stringify(values);Input(s);update(s);}
+ return <details><summary>Show visualization</summary><details><summary>Edit input</summary><label>JSON array <input value={input} onChange={e=>Input(e.target.value)}/></label> <button type="button" onClick={()=>update(input)}>Apply</button> <button type="button" onClick={()=>replace(Array.from({length:6},()=>Math.floor(Math.random()*(note.trace==='ones'?2:11))-(note.trace==='ones'?0:5)))}>Random input</button> <button type="button" onClick={()=>replace(note.values)}>Restore example</button>{error&&<p role="alert">{error}</p>}</details><LessonTrace key={revision} steps={runningTrace(note.trace,array)}/></details>;
+}
 function DataLessonNotes({notes}) {
  return <div className="foundationnotes">{notes.map((note,i)=><section className="conceptcard" key={note.title}>
   <p className="conceptkicker">CONCEPT {String(i+1).padStart(2,'0')}</p>
   <h2>{note.title}</h2><p>{note.body}</p>
   <div className="lessoncode"><div className="codeheading"><span>Java</span><span>Example</span></div><pre>{note.code}</pre></div>
-  {note.steps?.length>0&&<LessonTrace steps={note.steps}/>}
+  {note.trace?<EditableTrace note={note}/>:note.steps?.length>0&&<LessonTrace steps={note.steps}/>}
  </section>)}</div>;
 }
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
